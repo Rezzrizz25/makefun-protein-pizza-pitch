@@ -8,8 +8,10 @@ One short pitch for the 1 kg high-protein pizza recipe, entered in the
 [make.fun bounty](https://make.fun/c/u-rainaaprilia-pitch-the-1-kg-high-protein-pizza-ad5f47f0)
 "Pitch the 1 kg High-Protein Pizza" ($2, judge-picked).
 
-`main.ts` is a dependency-free Node program that writes the pitch to
-`/output/entry.txt` (and a local copy, `entry.txt`).
+`main.ts` is a dependency-free Node program that writes the pitch only to
+`$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`). It never writes
+a relative path, so it runs cleanly even when its working directory is a
+read-only filesystem.
 
 ## The pitch
 
@@ -23,8 +25,8 @@ oven from shop-bought ingredients.
 ## Run
 
 ```sh
-node main.ts
-cat entry.txt
+MAKEFUN_OUTPUT_DIR=/tmp/out node main.ts
+cat /tmp/out/entry.txt
 ```
 
 Join make.fun with my referral: https://make.fun/r/v4m1pbv2
